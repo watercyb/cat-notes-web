@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import toast from "react-hot-toast";
 import { ArrowLeftIcon, LoaderIcon, Trash2Icon } from "lucide-react";
@@ -75,6 +74,23 @@ const NoteDetailPage = () => {
   const changePassword = () => {
     setShowConfirm(true);
     setShowDialog(true);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Tab") {
+      // Prevent focus from moving to the next element
+      e.preventDefault();
+
+      // Inserts text through the browser's native edit stack, preserving Ctrl+Z
+      const inserted = document.execCommand("insertText", false, "\t");
+
+      // Fallback for environments where execCommand might not be supported
+      if (!inserted) {
+        const { selectionStart, selectionEnd } = e.target;
+        e.target.setRangeText("\t", selectionStart, selectionEnd, "end");
+        e.target.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
   };
 
   return (
@@ -227,14 +243,7 @@ const NoteDetailPage = () => {
                   {/* Content */}
                   {showContent && (
                     <div className="mb-8">
-                      <label
-                        className="
-                    block
-                    mb-2
-                    font-semibold
-                    text-[#8E766C]
-                  "
-                      >
+                      <label className="block mb-2 font-semibold text-[#8E766C]">
                         Content
                       </label>
 
@@ -261,6 +270,7 @@ const NoteDetailPage = () => {
                     "
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
+                        onKeyDown={handleKeyDown}
                       />
                     </div>
                   )}
