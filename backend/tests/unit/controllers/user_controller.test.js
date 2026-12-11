@@ -470,7 +470,7 @@ describe("user_controller", () => {
 
       await logout(req, res);
 
-      expect(redis.del).toHaveBeenCalledWith("refresh_token:user123");
+      expect(redis.del).toHaveBeenCalledWith("CatNotes_RefreshToken_user123");
 
       expect(res.clearCookie).toHaveBeenCalledWith("token");
 
@@ -1427,7 +1427,7 @@ describe("user_controller", () => {
         "test-secret",
       );
 
-      expect(redis.get).toHaveBeenCalledWith("refresh_token:user123");
+      expect(redis.get).toHaveBeenCalledWith("CatNotes_RefreshToken_user123");
 
       expect(generateToken).toHaveBeenCalledWith(req, res, "user123");
 
@@ -1548,7 +1548,7 @@ describe("user_controller", () => {
 
       expect(User.findById).toHaveBeenCalledWith("user123");
 
-      expect(redis.del).toHaveBeenCalledWith("refresh_token:user123");
+      expect(redis.del).toHaveBeenCalledWith("CatNotes_RefreshToken_user123");
 
       expect(User.findByIdAndDelete).toHaveBeenCalledWith("user123");
 

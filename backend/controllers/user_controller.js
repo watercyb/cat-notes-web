@@ -109,7 +109,7 @@ export const login = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     const user = req.user;
-    if (user?._id) await redis.del(`refresh_token:${user._id}`);
+    if (user?._id) await redis.del(`CatNotes_RefreshToken_${user._id}`);
 
     res.clearCookie("token");
     res.clearCookie("refreshToken", refreshCookieOptions);
@@ -369,7 +369,7 @@ export const refresh = async (req, res) => {
         .json({ success: false, message: "Invalid credentials" });
 
     const decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
-    const storedToken = await redis.get(`refresh_token:${decoded.userId}`);
+    const storedToken = await redis.get(`CatNotes_RefreshToken_${decoded.userId}`);
 
     if (storedToken !== refreshToken)
       return res
@@ -390,7 +390,7 @@ export const deleteAccount = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
 
-    if (user?._id) await redis.del(`refresh_token:${user._id}`);
+    if (user?._id) await redis.del(`CatNotes_RefreshToken_${user._id}`);
 
     await User.findByIdAndDelete(user._id);
 
